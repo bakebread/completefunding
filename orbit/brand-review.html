@@ -16,6 +16,7 @@
   <link rel="preload" href="assets/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/enquiry.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FinancialService","name":"Complete Funding","url":"https://bakebread.github.io/completefunding/","telephone":"+61-1300-008-618","email":"applications@completefunding.com.au","areaServed":"AU"}
   </script>
@@ -298,29 +299,36 @@
     <!-- CONTACT -->
     <section class="contact" id="contact">
       <div class="wrap contact__grid">
-        <div>
+        <div class="contact__intro">
           <p class="label">( 07 ) &nbsp;Contact</p>
           <h2 class="contact__title"><span class="ln">Speak to</span><span class="ln"><span class="grad">a broker.</span></span></h2>
           <a class="contact__phone" href="tel:1300008618" data-magnetic>1300 008 618</a>
           <p class="contact__mail"><a href="mailto:applications@completefunding.com.au">applications@completefunding.com.au</a></p>
         </div>
-        <form class="form" id="enquiry" method="post" autocomplete="on" novalidate>
-          <div class="form__row">
-            <label><input name="name" maxlength="100" placeholder=" " autocomplete="name" required><span>Full name</span></label>
-            <label><input name="phone" type="tel" maxlength="32" placeholder=" " autocomplete="tel" required><span>Phone</span></label>
+        <form class="form" id="enquiry" method="post" autocomplete="on" novalidate aria-labelledby="enquiry-title" aria-describedby="enquiry-privacy">
+          <div class="enquiry__heading">
+            <h3 id="enquiry-title">How can we help?</h3>
+            <p>Leave your contact details and tell us what you are looking to finance.</p>
           </div>
-          <label><input name="email" type="email" maxlength="254" placeholder=" " autocomplete="email" required><span>Email</span></label>
-          <fieldset class="chips" aria-label="Finance type">
-            <legend>I'm looking for</legend>
-            <label><input type="radio" name="type" value="Car loan" checked><span>Car</span></label>
+          <div class="enquiry__fields">
+            <label class="enquiry__field" for="enquiry-name"><span>Full name</span><input id="enquiry-name" name="name" type="text" maxlength="100" autocomplete="name" required></label>
+            <label class="enquiry__field" for="enquiry-phone"><span>Phone number</span><input id="enquiry-phone" name="phone" type="tel" inputmode="tel" maxlength="32" autocomplete="tel" required></label>
+            <label class="enquiry__field enquiry__field--wide" for="enquiry-email"><span>Email address</span><input id="enquiry-email" name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" required></label>
+          </div>
+          <fieldset class="chips enquiry__types">
+            <legend>What are you looking to finance?</legend>
+            <label><input type="radio" name="type" value="Car loan" required checked><span>Car</span></label>
             <label><input type="radio" name="type" value="Boat loan"><span>Boat</span></label>
             <label><input type="radio" name="type" value="Truck finance"><span>Truck</span></label>
             <label><input type="radio" name="type" value="Motorbike loan"><span>Motorbike</span></label>
             <label><input type="radio" name="type" value="Personal loan"><span>Personal</span></label>
             <label><input type="radio" name="type" value="Business loan"><span>Business</span></label>
           </fieldset>
-          <button type="submit" disabled class="pill pill--yellow pill--lg" data-magnetic><span>Prepare email enquiry</span><i aria-hidden="true">→</i></button>
-          <p class="fine">Your details are passed to your email app, not submitted through this website. Please do not include financial documents or sensitive identification details.</p><noscript><p>JavaScript is required for the enquiry form. Please call 1300 008 618 or use the email link above.</p></noscript><p class="form__status" id="enquiry-status" role="status"></p>
+          <div class="enquiry__trap" aria-hidden="true"><label for="enquiry-website">Leave this field empty</label><input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="100"></div>
+          <button type="submit" disabled class="pill pill--yellow pill--lg"><span id="enquiry-submit-label">Prepare email enquiry</span><i aria-hidden="true">→</i></button>
+          <p class="fine enquiry__privacy" id="enquiry-privacy">Your details are passed to your email app, not submitted through this website. Please do not include financial documents or sensitive identification details.</p>
+          <noscript><p>Please call <a href="tel:1300008618">1300 008 618</a> or use the email link to enquire.</p></noscript>
+          <p class="form__status" id="enquiry-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
     </section>
@@ -339,6 +347,7 @@
     <div class="wrap ftr__legal">© <span id="year">2026</span> Complete Funding. All finance is subject to lender approval, eligibility criteria, terms and conditions. Fees and charges may apply. Imagery: Pexels.</div>
   </footer>
 
+  <script src="assets/js/enquiry.js"></script>
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/SplitText.min.js"></script>

@@ -20,7 +20,6 @@
 #enquiry .enquiry__types label{min-width:0}
 #enquiry .enquiry__types label>span{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 7px;min-height:46px;font-size:13px;line-height:1.15;color:#d2dde4!important;border-radius:10px}
 #enquiry .enquiry__types input:checked+span{color:#071016!important;border-color:var(--aqua)}
-#enquiry .enquiry__trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 #enquiry .pill{width:100%;min-height:54px;justify-content:center;justify-self:stretch;white-space:normal;gap:12px;text-align:center}
 #enquiry .pill:disabled{opacity:.55;cursor:not-allowed}
 #enquiry .enquiry__privacy{font-size:12px;line-height:1.55;color:#aebdc8;margin:0}

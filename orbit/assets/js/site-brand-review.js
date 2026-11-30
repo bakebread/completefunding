@@ -161,7 +161,7 @@
     }
     // The recipient is fixed; finance type is allowlisted. User values appear only in the encoded body.
     const body = ["Name: "+name,"Phone: "+phone,"Email: "+email,"Finance type: "+type].join("\r\n");
-    const url = "mailto:info@completefunding.com.au?subject="+encodeURIComponent("Finance enquiry: "+type)+"&body="+encodeURIComponent(body);
+    const url = "mailto:applications@completefunding.com.au?subject="+encodeURIComponent("Finance enquiry: "+type)+"&body="+encodeURIComponent(body);
     if (url.length > 4000) { st.textContent = "Please shorten your details or contact us by phone."; return; }
     st.textContent = "Your email app will open. Review the message before sending it.";
     window.location.href = url;

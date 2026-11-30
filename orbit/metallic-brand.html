@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Complete Funding | Australian Finance Brokers">
   <meta property="og:description" content="Car, boat, truck, motorbike, personal and business finance across Australia.">
-  <link rel="icon" href="assets/img/emblem-metal.svg" type="image/svg+xml" data-webgl-favicon>
+  <link rel="icon" href="assets/img/emblem-metal.svg?v=11" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
@@ -23,7 +23,7 @@
   </script>
 <style>
 #gl{opacity:1;transition:none}
-.no-webgl .bg-fallback:after{content:"";position:absolute;right:8%;top:15%;width:min(46vw,520px);aspect-ratio:1;background:url("assets/img/emblem-metal.svg") center/contain no-repeat;opacity:.65}
+.no-webgl .bg-fallback:after{content:"";position:absolute;right:8%;top:15%;width:min(46vw,520px);aspect-ratio:1;background:url("assets/img/emblem-metal.svg?v=11") center/contain no-repeat;opacity:.65}
 .hero__title{font-size:clamp(34px,min(9.2vw,17.5vh),184px);line-height:.89;letter-spacing:-.045em}
 .hero__title .ln--solid{color:var(--aqua);-webkit-text-stroke:0}
 @media(max-width:760px){.hero__title{font-size:clamp(28px,10vw,72px);line-height:.92}.no-webgl .bg-fallback:after{right:25%;width:50vw}}
@@ -40,7 +40,7 @@
 @media(max-width:760px){.hdr{grid-template-columns:minmax(0,1fr) auto auto;gap:10px}.hdr__brand img{max-width:100%;height:auto;max-height:38px;width:auto}.hdr__phone{display:inline-flex;font-size:clamp(15px,4.2vw,20px);gap:5px}.hdr__phone .pulse{display:none}.hdr__cta{gap:0}.hdr__menu{width:40px;height:40px}.hdr__menu span{left:11px;right:11px}.contact__phone{font-size:clamp(30px,9vw,54px)}}
 @media(max-width:540px){.metrics{grid-template-columns:1fr}.metric>span{font-size:15px}}
 </style><style>
-/* Metallic identity: actual hero mesh snapshot with local vector fallback. */
+/* Static metallic emblem, with the animated WebGL scene reserved for the hero. */
 .cf-brand-lockup{display:inline-flex;align-items:center;gap:9px;line-height:1;vertical-align:middle;min-width:0;max-width:100%;height:48px;width:auto}
 .cf-brand-lockup .cf-brand-emblem{width:48px;height:48px;flex:0 0 48px;object-fit:contain}
 .cf-brand-lockup .cf-brand-wordmark{height:auto;width:112px;min-width:0;object-fit:contain}
@@ -61,7 +61,7 @@
 
   <!-- Loader -->
   <div class="loader" id="loader" aria-hidden="true">
-    <span class="loader__logo cf-brand-lockup"><img class="cf-brand-emblem" src="assets/img/emblem-metal.svg" data-webgl-brand alt="" width="512" height="512"><img class="cf-brand-wordmark" src="assets/img/brand-wordmark.svg" alt="" width="625" height="174"></span>
+    <span class="loader__logo cf-brand-lockup"><img class="cf-brand-emblem" src="assets/img/emblem-metal.svg?v=11" alt="" width="512" height="512"><img class="cf-brand-wordmark" src="assets/img/brand-wordmark.svg" alt="" width="625" height="174"></span>
     <div class="loader__count"><span id="load-n">0</span><sup>%</sup></div>
     <div class="loader__bar"><i id="load-bar"></i></div>
     <p class="loader__note">Loading Complete Funding</p>
@@ -71,7 +71,7 @@
   <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span id="cursor-label"></span></div></div>
 
   <header class="hdr">
-    <a class="hdr__brand" href="#main" aria-label="Complete Funding home"><span class="cf-brand-lockup"><img class="cf-brand-emblem" src="assets/img/emblem-metal.svg" data-webgl-brand alt="" width="512" height="512"><img class="cf-brand-wordmark" src="assets/img/brand-wordmark.svg" alt="Complete Funding" width="625" height="174"></span></a>
+    <a class="hdr__brand" href="#main" aria-label="Complete Funding home"><span class="cf-brand-lockup"><img class="cf-brand-emblem" src="assets/img/emblem-metal.svg?v=11" alt="" width="512" height="512"><img class="cf-brand-wordmark" src="assets/img/brand-wordmark.svg" alt="Complete Funding" width="625" height="174"></span></a>
     <nav class="hdr__nav" aria-label="Primary">
       <a href="#finance">Finance</a>
       <a href="#instrument">Calculator</a>
@@ -350,7 +350,7 @@
   <footer class="ftr">
     <div class="wrap ftr__grid">
       <div class="ftr__brand">
-        <span class="cf-brand-lockup"><img class="cf-brand-emblem" src="assets/img/emblem-metal.svg" data-webgl-brand alt="" width="512" height="512" loading="lazy"><img class="cf-brand-wordmark" src="assets/img/brand-wordmark.svg" alt="Complete Funding" width="625" height="174" loading="lazy"></span>
+        <span class="cf-brand-lockup"><img class="cf-brand-emblem" src="assets/img/emblem-metal.svg?v=11" alt="" width="512" height="512" loading="lazy"><img class="cf-brand-wordmark" src="assets/img/brand-wordmark.svg" alt="Complete Funding" width="625" height="174" loading="lazy"></span>
         <p>Australian finance brokers for individuals and businesses.</p>
       </div>
       <nav aria-label="Footer"><h4>Finance</h4><a href="#finance">Car loans</a><a href="#finance">Boat loans</a><a href="#finance">Truck finance</a><a href="#finance">Motorbike loans</a><a href="#finance">Business loans</a><a href="#finance">Personal loans</a></nav>
@@ -365,7 +365,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/SplitText.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/scene-metallic-brand.js"></script>
+  <script src="assets/js/scene-emblem-v3.js"></script>
   <script src="assets/js/site-brand-review.js?v=10"></script>
 </body>
 </html>

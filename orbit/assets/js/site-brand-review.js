@@ -129,44 +129,7 @@
     onToggle: (s) => { calcActive = s.isActive; orbit.setArc(s.isActive ? principalShare * 2 : 1.72); orbit.render && orbit.render(); }
   });
 
-  /* ---------- Enquiry: no network submission or browser storage ---------- */
-  const enquiry = $("#enquiry");
-  const enquiryButton = $('button[type="submit"]', enquiry);
-  const allowedTypes = new Set(["Car loan","Boat loan","Truck finance","Motorbike loan","Personal loan","Business loan"]);
-  const field = (name) => enquiry.elements.namedItem(name);
-  const hasControl = (s) => /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/u.test(s);
   $("#calc").addEventListener("submit", (e) => e.preventDefault());
-  enquiry.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = field("name").value.trim();
-    const phone = field("phone").value.trim();
-    const email = field("email").value.trim();
-    const type = field("type").value;
-    const digits = phone.replace(/\D/g, "");
-    const checks = [
-      [field("name"), name.length > 0 && name.length <= 100 && !hasControl(name)],
-      [field("phone"), phone.length <= 32 && /^\+?[0-9 ()-]+$/.test(phone) && digits.length >= 7 && digits.length <= 15 && !hasControl(phone)],
-      [field("email"), email.length <= 254 && field("email").validity.valid && !hasControl(email)]
-    ];
-    const st = $("#enquiry-status");
-    let invalid = null;
-    for (const [input, valid] of checks) {
-      input.classList.toggle("is-invalid", !valid);
-      if (valid) input.removeAttribute("aria-invalid"); else { input.setAttribute("aria-invalid","true"); if (!invalid) invalid = input; }
-    }
-    if (invalid || !allowedTypes.has(type)) {
-      st.textContent = "Please check your name, phone, email and finance type.";
-      if (invalid) invalid.focus();
-      return;
-    }
-    // The recipient is fixed; finance type is allowlisted. User values appear only in the encoded body.
-    const body = ["Name: "+name,"Phone: "+phone,"Email: "+email,"Finance type: "+type].join("\r\n");
-    const url = "mailto:applications@completefunding.com.au?subject="+encodeURIComponent("Finance enquiry: "+type)+"&body="+encodeURIComponent(body);
-    if (url.length > 4000) { st.textContent = "Please shorten your details or contact us by phone."; return; }
-    st.textContent = "Your email app will open. Review the message before sending it.";
-    window.location.href = url;
-  });
-  enquiryButton.disabled = false;
 
   /* ---------- Reviews carousel (CSS 3D) ---------- */
   const ringEl = $("#carousel-ring");
@@ -308,7 +271,7 @@
     gsap.from(contactSplit.lines, { yPercent: 110, duration: 1.4, stagger: .1, ease: "expo.out", scrollTrigger: { trigger: ".contact", start: "top 65%" } });
 
     /* Generic reveals */
-    const rev = $$(".label, .h2, .metric, .panel, .stack__card h3, .reviews__head, .contact__phone, .contact__mail, .form, .ftr__grid > *");
+    const rev = $$(".label, .h2, .metric, .panel, .stack__card h3, .reviews__head, .contact__phone, .contact__mail, .ftr__grid > *");
     gsap.set(rev, { y: 40, opacity: 0 });
     ScrollTrigger.batch(rev, { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 1.2, stagger: .08, ease: "expo.out" }) });
 
@@ -322,7 +285,7 @@
       calc:   { camZ: 8.6, camY: 0,  ringX: -1.85, ringY: -.05, ringScale: 1, tilt: .04, warp: 0, partOpacity: .75, glow: 1.3 },
       stack:  { camZ: 10,  camY: 0,  ringX: 0,    ringY: 0,   ringScale: 1.5, tilt: 1.2, warp: 0, partOpacity: .35, glow: .3 },
       lend:   { camZ: 12,  camY: 0,  ringX: 3.5,  ringY: -1.5, ringScale: .62, tilt: .5,  warp: 0, partOpacity: .6,  glow: .6 },
-      end:    { camZ: 7.8, camY: 0,  ringX: 1.95, ringY: .1,  ringScale: 1.05, tilt: .35, warp: 0, partOpacity: 1,  glow: 1.5 }
+      end:    { camZ: 9.5, camY: 0,  ringX: -2.15, ringY: .55, ringScale: .86, tilt: .35, warp: 0, partOpacity: .58, glow: 1.2 }
     };
     const M = { // mobile overrides: keep ring centred, above text
       hero:  { ringX: 0, ringY: 1.75, ringScale: .72, camZ: 10 },

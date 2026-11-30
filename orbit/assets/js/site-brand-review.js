@@ -182,7 +182,6 @@
   Promise.all([fontsReady, glReady, minTime]).then(() => {
     loadTween.kill();
     const heroSplit = SplitText.create(".hero__title .ln", { type: "words,chars", charsClass: "ch", wordsClass: "wd" });
-    const contactSplit = SplitText.create(".contact__title .ln", { type: "lines", mask: "lines" });
     const isMobile = () => innerWidth < 761;
 
     const S = orbit.state;
@@ -267,8 +266,7 @@
       gsap.to(boost, { v, duration: .2, overwrite: true, onUpdate: () => tweens.forEach((t) => t.timeScale(boost.v)), onComplete: () => gsap.to(boost, { v: 1, duration: 1.2, onUpdate: () => tweens.forEach((t) => t.timeScale(boost.v)) }) });
     } });
 
-    /* Contact reveal */
-    gsap.from(contactSplit.lines, { yPercent: 110, duration: 1.4, stagger: .1, ease: "expo.out", scrollTrigger: { trigger: ".contact", start: "top 65%" } });
+    /* Keep contact heading fully visible; no split text masks or clipping. */
 
     /* Generic reveals */
     const rev = $$(".label, .h2, .metric, .panel, .stack__card h3, .reviews__head, .contact__phone, .contact__mail, .ftr__grid > *");

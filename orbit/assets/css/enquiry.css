@@ -1,8 +1,11 @@
 /* Stable contact layout independent of scroll animations. */
 #contact .contact__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,4.5vw,72px)}
 #contact .contact__intro,#enquiry,#enquiry>*{min-width:0}
-#contact .contact__title{font-size:clamp(44px,6.1vw,100px);line-height:.94;margin-bottom:28px;overflow-wrap:normal}
-#contact .contact__title .ln{white-space:nowrap}
+#contact .contact__intro{container-type:inline-size}
+#contact .contact__title{font-size:clamp(28px,3.7vw,76px);line-height:1.02;margin-bottom:28px;max-width:100%;overflow:visible;overflow-wrap:normal;letter-spacing:-.045em}
+#contact .contact__title .ln{display:block;white-space:normal;overflow:visible;max-width:100%}
+#contact .contact__title .grad{display:inline;white-space:normal}
+#contact .contact__title .ln,#contact .contact__title .grad{transform:none}
 #contact .contact__phone{font-size:clamp(32px,4.2vw,64px);white-space:nowrap}
 #contact .contact__mail a{overflow-wrap:anywhere}
 #enquiry{position:relative;isolation:isolate;display:grid;gap:22px;width:100%;max-width:100%;padding:clamp(22px,3.2vw,44px);border:1px solid rgba(110,236,229,.22);border-radius:24px;background:#101923;backdrop-filter:none;color:var(--text)}
@@ -25,5 +28,12 @@
 #enquiry .enquiry__privacy{font-size:12px;line-height:1.55;color:#aebdc8;margin:0}
 #enquiry .form__status{overflow-wrap:anywhere;min-height:0}
 #enquiry .form__status:empty{display:none}
-@media(max-width:1100px){#contact .contact__grid{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}#contact .contact__title{font-size:clamp(42px,8vw,76px)}#contact .contact__phone{font-size:clamp(32px,7vw,58px)}}
-@media(max-width:540px){#enquiry{padding:20px;gap:18px}#enquiry .enquiry__fields{grid-template-columns:minmax(0,1fr)}#enquiry .enquiry__types{grid-template-columns:repeat(2,minmax(0,1fr))}#contact .contact__title{font-size:clamp(32px,10vw,54px)}#contact .contact__phone{font-size:clamp(26px,8vw,42px)}}
+@media(max-width:1100px){#contact .contact__grid{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}#contact .contact__title{font-size:clamp(30px,6vw,76px)}#contact .contact__phone{font-size:clamp(32px,7vw,58px)}}
+@media(max-width:540px){#enquiry{padding:20px;gap:18px}#enquiry .enquiry__fields{grid-template-columns:minmax(0,1fr)}#enquiry .enquiry__types{grid-template-columns:repeat(2,minmax(0,1fr))}#contact .contact__title{font-size:clamp(24px,7vw,50px)}#contact .contact__phone{font-size:clamp(26px,8vw,42px)}}
+
+/* Size the wide display type against its actual grid column, not the viewport. */
+@supports(font-size:1cqi){
+ #contact .contact__title{font-size:clamp(24px,9.2cqi,82px)}
+ #contact .contact__phone{font-size:clamp(24px,8.2cqi,64px)}
+}
+#contact .contact__phone{max-width:100%;white-space:normal;overflow-wrap:normal}

@@ -308,7 +308,7 @@
         <form class="form" id="enquiry" method="post" autocomplete="on" novalidate aria-labelledby="enquiry-title" aria-describedby="enquiry-privacy">
           <div class="enquiry__heading">
             <h3 id="enquiry-title">How can we help?</h3>
-            <p>Leave your contact details and tell us what you are looking to finance.</p>
+            <p>Enter your contact details to prepare an email enquiry for our team.</p>
           </div>
           <div class="enquiry__fields">
             <label class="enquiry__field" for="enquiry-name"><span>Full name</span><input id="enquiry-name" name="name" type="text" maxlength="100" autocomplete="name" required></label>
@@ -324,9 +324,8 @@
             <label><input type="radio" name="type" value="Personal loan"><span>Personal</span></label>
             <label><input type="radio" name="type" value="Business loan"><span>Business</span></label>
           </fieldset>
-          <div class="enquiry__trap" aria-hidden="true"><label for="enquiry-website">Leave this field empty</label><input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="100"></div>
           <button type="submit" disabled class="pill pill--yellow pill--lg"><span id="enquiry-submit-label">Prepare email enquiry</span><i aria-hidden="true">→</i></button>
-          <p class="fine enquiry__privacy" id="enquiry-privacy">Your details are passed to your email app, not submitted through this website. Please do not include financial documents or sensitive identification details.</p>
+          <p class="fine enquiry__privacy" id="enquiry-privacy">This form prepares an email in your email app. You must send it yourself. No details are submitted to or stored by this website. Please do not include financial documents or sensitive identification details.</p>
           <noscript><p>Please call <a href="tel:1300008618">1300 008 618</a> or use the email link to enquire.</p></noscript>
           <p class="form__status" id="enquiry-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
